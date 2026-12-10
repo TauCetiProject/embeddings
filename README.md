@@ -56,7 +56,7 @@ Queries must be embedded with the same model, prefixed with the instruction reco
 manifest (`query_instruction`). `scripts/query.py` does this and a brute-force cosine search:
 
 ```
-hf download TauCetiProject/embeddings --repo-type dataset --include 'data/mathlib/v4.36.0/*' 'data/tauceti/v4.36.0/*' --local-dir .
+hf download TauCetiProject/embeddings --repo-type dataset --include 'data/mathlib/v4.36.0/*' --include 'data/tauceti/v4.36.0/*' --local-dir .
 OPENROUTER_API_KEY=... python scripts/query.py data mathlib/v4.36.0 tauceti/v4.36.0 -- "the fundamental group of the circle"
 ```
 

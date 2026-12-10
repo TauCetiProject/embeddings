@@ -1,0 +1,58 @@
+name: update
+
+# Publish new versions of the indexed corpora (see corpora.json) to the Hugging Face dataset
+# TauCetiProject/embeddings. Tagged corpora are published when a new stable tag appears;
+# snapshot corpora are re-taken when their default branch has moved, at most weekly.
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Space-separated corpus names to restrict the run to (default all)
+        type: string
+        default: ""
+      dry_run:
+        description: Only report which corpora have new versions
+        type: boolean
+        default: false
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    # The TauCeti infra fleet: self-hosted, with the disk the large corpora need.
+    runs-on:
+      group: TauCetiInfra
+      labels: [self-hosted, linux, x64, tauceti-fleet-infra]
+    timeout-minutes: 720
+    env:
+      WORK: ${{ runner.temp }}/tauceti-embeddings-work
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+      - name: Install dependencies
+        run: |
+          uv venv --python 3.13 .venv
+          uv pip install --python .venv numpy pyarrow huggingface_hub
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - name: Update
+        env:
+          ONLY: ${{ inputs.only }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=()
+          if [ "$DRY_RUN" = true ]; then args+=(--dry-run); fi
+          if [ -n "$ONLY" ]; then args+=(--only $ONLY); fi
+          python scripts/update.py "${args[@]}"
+      - name: Clean up
+        if: always()
+        run: rm -rf "$WORK"
