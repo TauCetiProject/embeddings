@@ -32,7 +32,6 @@ jobs:
       labels: [self-hosted, linux, x64, tauceti-fleet-infra]
     timeout-minutes: 720
     env:
-      WORK: ${{ runner.temp }}/tauceti-embeddings-work
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       GH_TOKEN: ${{ github.token }}
@@ -41,6 +40,7 @@ jobs:
       - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
       - name: Install dependencies
         run: |
+          echo "WORK=$RUNNER_TEMP/tauceti-embeddings-work" >> "$GITHUB_ENV"
           uv venv --python 3.13 .venv
           uv pip install --python .venv numpy pyarrow huggingface_hub
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
@@ -51,8 +51,8 @@ jobs:
         run: |
           args=()
           if [ "$DRY_RUN" = true ]; then args+=(--dry-run); fi
-          if [ -n "$ONLY" ]; then args+=(--only $ONLY); fi
+          if [ -n "$ONLY" ]; then read -ra only <<< "$ONLY"; args+=(--only "${only[@]}"); fi
           python scripts/update.py "${args[@]}"
       - name: Clean up
         if: always()
-        run: rm -rf "$WORK"
+        run: rm -rf "${WORK:?}"
