@@ -1,0 +1,12 @@
+{
+ "_comment": "Corpora indexed in the TauCetiProject/embeddings dataset. policy: tag = newest vX.Y.Z tag; branch = newest branch matching the pattern; snapshot = default-branch HEAD, re-snapshotted when it moves (at most every min_days); org-snapshot = snapshot of every repository in an org whose name matches the prefix.",
+ "mathlib":        {"repo": "leanprover-community/mathlib4", "policy": "tag", "include": ["Mathlib/*"]},
+ "tauceti":        {"repo": "TauCetiProject/TauCeti", "policy": "tag", "include": ["TauCeti/*"]},
+ "cslib":          {"repo": "leanprover/cslib", "policy": "tag", "include": ["Cslib/*"]},
+ "cslib-frontier": {"repo": "cslib-community/cslib-frontier", "policy": "branch", "pattern": "release-v*", "include": ["CslibFrontier/*"]},
+ "paperlib":       {"repo": "google-deepmind/formal-papers", "policy": "tag", "include": ["PaperLib/*"]},
+ "formal-papers-works": {"org": "google-deepmind", "prefix": "formal-papers-", "policy": "org-snapshot", "min_days": 7, "include": ["*/Papers/*"]},
+ "openai-math":    {"repo": "openai/math", "policy": "snapshot", "min_days": 7, "include": ["lean/OAI/*"]},
+ "cfsg":           {"repo": "AxiomMath/CFSG", "policy": "snapshot", "min_days": 7, "include": ["CFSG/*"]},
+ "stacks":         {"repo": "AxiomMath/Stacks", "policy": "snapshot", "min_days": 7, "include": ["StacksCore/*", "StacksFrontier/*"]}
+}
