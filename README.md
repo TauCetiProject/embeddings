@@ -68,6 +68,10 @@ Vectors are cached by `sha256(model | dimensions | template | text)`, and the ca
 from the previous published version, so an update only pays for declarations whose text
 changed.
 
+The workflow `.github/workflows/update.yml` runs the updater weekly (Mondays 03:17 UTC) and on
+demand, on the TauCeti infra fleet (`TauCetiInfra` runner group). It needs the repository
+secrets `OPENROUTER_API_KEY` and `HF_TOKEN` (write access to the dataset).
+
 ## License
 
 The pipeline is Apache-2.0. Each corpus keeps the license of its source repository (all
