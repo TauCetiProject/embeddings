@@ -11,8 +11,11 @@ import glob, json, os, re, sys
 root, outp = sys.argv[1], sys.argv[2]
 n = 0
 with open(outp, 'w') as f:
-    for d in sorted(glob.glob(os.path.join(root, 'TauCetiRoadmap', '*', ''))):
-        name = os.path.basename(d.rstrip('/'))
+    base = os.path.join(root, 'TauCetiRoadmap')
+    # Roadmaps may be nested (OperatorTheory/SelfAdjointSpectralTheory); name them by path.
+    for d in sorted(os.path.dirname(p) for p in glob.glob(os.path.join(base, '**', 'README.md'),
+                                                        recursive=True)):
+        name = os.path.relpath(d, base)
         readme = os.path.join(d, 'README.md')
         if not os.path.exists(readme):
             continue
