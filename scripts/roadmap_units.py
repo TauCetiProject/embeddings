@@ -12,6 +12,14 @@ root, outp = sys.argv[1], sys.argv[2]
 n = 0
 with open(outp, 'w') as f:
     base = os.path.join(root, 'TauCetiRoadmap')
+    # Coverage markers, keyed by roadmap path. A parent's STATUS.md may carry markers for its
+    # nested roadmaps (each names its roadmap); otherwise a marker belongs to its own directory.
+    markers = {}
+    for st in glob.glob(os.path.join(base, '**', 'STATUS.md'), recursive=True):
+        for m in re.finditer(r'<!--tauceti-coverage:v1 (\{.*?\})-->', open(st).read()):
+            j = json.loads(m.group(1))
+            markers.setdefault(j.get('roadmap') or os.path.relpath(os.path.dirname(st), base),
+                               {l['id']: l for l in j.get('layers', [])})
     # Roadmaps may be nested (OperatorTheory/SelfAdjointSpectralTheory); name them by path.
     for d in sorted(os.path.dirname(p) for p in glob.glob(os.path.join(base, '**', 'README.md'),
                                                         recursive=True)):
@@ -19,12 +27,7 @@ with open(outp, 'w') as f:
         readme = os.path.join(d, 'README.md')
         if not os.path.exists(readme):
             continue
-        cov = {}
-        st = os.path.join(d, 'STATUS.md')
-        if os.path.exists(st):
-            m = re.search(r'<!--tauceti-coverage:v1 (\{.*?\})-->', open(st).read())
-            if m:
-                cov = {l['id']: l for l in json.loads(m.group(1)).get('layers', [])}
+        cov = markers.get(name, {})
         t = open(readme).read()
         # Content sections: "## Layer 3: ...", "## Layer A0: ...", "## Layer R02.1 ...",
         # "## Milestone 2 ...", "## Part B ...". Other "## " headings (Scope, Conventions,
