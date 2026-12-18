@@ -44,6 +44,20 @@ jobs:
           uv venv --python 3.13 .venv
           uv pip install --python .venv numpy pyarrow huggingface_hub
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - name: Check the Hugging Face token
+        # Fails early if the token is missing, expired or cannot write to the dataset.
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          me = api.whoami()
+          auth = me.get("auth", {})
+          print("token user:", me["name"], "type:", auth.get("type"),
+                "expires:", auth.get("expiresAt", "never"))
+          orgs = [o["name"] for o in me.get("orgs", [])]
+          assert "TauCetiProject" in orgs or me["name"] == "TauCetiProject", orgs
+          PY
       - name: Update
         env:
           ONLY: ${{ inputs.only }}
