@@ -1,12 +1,191 @@
 {
- "_comment": "Corpora indexed in the TauCetiProject/embeddings dataset. policy: tag = newest vX.Y.Z tag; branch = newest branch matching the pattern; snapshot = default-branch HEAD, re-snapshotted when it moves (at most every min_days); org-snapshot = snapshot of every repository in an org whose name matches the prefix.",
- "mathlib":        {"repo": "leanprover-community/mathlib4", "policy": "tag", "include": ["Mathlib/*"]},
- "tauceti":        {"repo": "TauCetiProject/TauCeti", "policy": "tag", "include": ["TauCeti/*"]},
- "cslib":          {"repo": "leanprover/cslib", "policy": "tag", "include": ["Cslib/*"]},
- "cslib-frontier": {"repo": "cslib-community/cslib-frontier", "policy": "branch", "pattern": "release-v*", "include": ["CslibFrontier/*"]},
- "paperlib":       {"repo": "google-deepmind/formal-papers", "policy": "tag", "include": ["PaperLib/*"]},
- "formal-papers-works": {"org": "google-deepmind", "prefix": "formal-papers-", "policy": "org-snapshot", "min_days": 7, "include": ["*/Papers/*"]},
- "openai-math":    {"repo": "openai/math", "policy": "snapshot", "min_days": 7, "include": ["lean/OAI/*"]},
- "cfsg":           {"repo": "AxiomMath/CFSG", "policy": "snapshot", "min_days": 7, "include": ["CFSG/*"]},
- "stacks":         {"repo": "AxiomMath/Stacks", "policy": "snapshot", "min_days": 7, "include": ["StacksCore/*", "StacksFrontier/*"]}
+ "_comment": "Corpora indexed in the TauCetiProject/embeddings dataset. policy: tag = newest vX.Y.Z tag; branch = newest branch matching the pattern; snapshot = default-branch HEAD, re-snapshotted when it moves (at most every min_days); org-snapshot = snapshot of every repository in an org whose name matches the prefix. group: community = small external libraries indexed for migration reports.",
+ "mathlib": {
+  "repo": "leanprover-community/mathlib4",
+  "policy": "tag",
+  "include": [
+   "Mathlib/*"
+  ]
+ },
+ "tauceti": {
+  "repo": "TauCetiProject/TauCeti",
+  "policy": "tag",
+  "include": [
+   "TauCeti/*"
+  ]
+ },
+ "cslib": {
+  "repo": "leanprover/cslib",
+  "policy": "tag",
+  "include": [
+   "Cslib/*"
+  ]
+ },
+ "cslib-frontier": {
+  "repo": "cslib-community/cslib-frontier",
+  "policy": "branch",
+  "pattern": "release-v*",
+  "include": [
+   "CslibFrontier/*"
+  ]
+ },
+ "paperlib": {
+  "repo": "google-deepmind/formal-papers",
+  "policy": "tag",
+  "include": [
+   "PaperLib/*"
+  ]
+ },
+ "formal-papers-works": {
+  "org": "google-deepmind",
+  "prefix": "formal-papers-",
+  "policy": "org-snapshot",
+  "min_days": 7,
+  "include": [
+   "*/Papers/*"
+  ]
+ },
+ "openai-math": {
+  "repo": "openai/math",
+  "policy": "snapshot",
+  "min_days": 7,
+  "include": [
+   "lean/OAI/*"
+  ]
+ },
+ "cfsg": {
+  "repo": "AxiomMath/CFSG",
+  "policy": "snapshot",
+  "min_days": 7,
+  "include": [
+   "CFSG/*"
+  ]
+ },
+ "stacks": {
+  "repo": "AxiomMath/Stacks",
+  "policy": "snapshot",
+  "min_days": 7,
+  "include": [
+   "StacksCore/*",
+   "StacksFrontier/*"
+  ]
+ },
+ "brownian-motion": {
+  "repo": "RemyDegenne/brownian-motion",
+  "policy": "snapshot",
+  "min_days": 7,
+  "group": "community",
+  "include": [
+   "BrownianMotion/*"
+  ]
+ },
+ "testing-lower-bounds": {
+  "repo": "RemyDegenne/testing-lower-bounds",
+  "policy": "snapshot",
+  "min_days": 7,
+  "group": "community",
+  "include": [
+   "TestingLowerBounds/*"
+  ]
+ },
+ "kolmogorov-extension4": {
+  "repo": "RemyDegenne/kolmogorov_extension4",
+  "policy": "snapshot",
+  "min_days": 7,
+  "group": "community",
+  "include": [
+   "KolmogorovExtension4/*"
+  ]
+ },
+ "gibbs-measure": {
+  "repo": "YaelDillies/GibbsMeasure",
+  "policy": "snapshot",
+  "min_days": 7,
+  "group": "community",
+  "include": [
+   "GibbsMeasure/*"
+  ]
+ },
+ "matroid": {
+  "repo": "apnelson1/Matroid",
+  "policy": "snapshot",
+  "min_days": 7,
+  "group": "community",
+  "include": [
+   "Matroid/*"
+  ]
+ },
+ "real-closed-field": {
+  "repo": "artie2000/real_closed_field",
+  "policy": "snapshot",
+  "min_days": 7,
+  "group": "community",
+  "include": [
+   "RealClosedField/*"
+  ]
+ },
+ "matrix-cookbook": {
+  "repo": "eric-wieser/lean-matrix-cookbook",
+  "policy": "snapshot",
+  "min_days": 7,
+  "group": "community",
+  "include": [
+   "MatrixCookbook/*"
+  ]
+ },
+ "ray": {
+  "repo": "girving/ray",
+  "policy": "snapshot",
+  "min_days": 7,
+  "group": "community",
+  "include": [
+   "Ray/*"
+  ]
+ },
+ "value-distribution": {
+  "repo": "kebekus/VD",
+  "policy": "snapshot",
+  "min_days": 7,
+  "group": "community",
+  "include": [
+   "VD/*"
+  ]
+ },
+ "coxeter": {
+  "repo": "mlyean/lean-coxeter",
+  "policy": "snapshot",
+  "min_days": 7,
+  "group": "community",
+  "include": [
+   "Coxeter/*"
+  ]
+ },
+ "spectral-theorem": {
+  "repo": "oliver-butterley/SpectralThm",
+  "policy": "snapshot",
+  "min_days": 7,
+  "group": "community",
+  "include": [
+   "SpectralThm/*",
+   "ToMathlib/*"
+  ]
+ },
+ "combinatorial-games": {
+  "repo": "vihdzp/combinatorial-games",
+  "policy": "snapshot",
+  "min_days": 7,
+  "group": "community",
+  "include": [
+   "CombinatorialGames/*"
+  ]
+ },
+ "domain-theory": {
+  "repo": "zilberstein/domain-theory",
+  "policy": "snapshot",
+  "min_days": 7,
+  "group": "community",
+  "include": [
+   "DomainTheory/*"
+  ]
+ }
 }

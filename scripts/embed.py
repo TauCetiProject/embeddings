@@ -22,6 +22,8 @@ KEY = os.environ['OPENROUTER_API_KEY']
 
 def text(d):
     """Template src-v1: the string that is embedded for each unit."""
+    if d['kind'] == 'roadmap':
+        return d['text'][:8000]
     if d['kind'] == 'module':
         return (d['module'] + '\n' + d.get('doc', ''))[:4000]
     s = d['module'] + '\n'

@@ -21,6 +21,7 @@ repository holds the pipeline that builds and updates it.
 | `openai-math` | openai/math, `lean/OAI/` | snapshots of `main` |
 | `cfsg` | AxiomMath/CFSG, `CFSG/` | snapshots of `main` |
 | `stacks` | AxiomMath/Stacks, `StacksCore/`, `StacksFrontier/` | snapshots of `main` |
+| community libraries (`group: community` in `corpora.json`) | small external Lean libraries on recent toolchains, indexed for migration reports: brownian-motion, combinatorial-games, coxeter, domain-theory, gibbs-measure, kolmogorov-extension4, matrix-cookbook, matroid, ray, real-closed-field, spectral-theorem, testing-lower-bounds, value-distribution | snapshots of `main` |
 
 Snapshot corpora are re-taken when the default branch has moved, at most weekly.
 
@@ -72,7 +73,23 @@ The workflow `.github/workflows/update.yml` runs the updater weekly (Mondays 03:
 demand, on the TauCeti infra fleet (`TauCetiInfra` runner group). It needs the repository
 secrets `OPENROUTER_API_KEY` and `HF_TOKEN` (write access to the dataset).
 
+## Migration candidates
+
+Scripts for finding where an external library's material already exists or could go:
+
+- `scripts/roadmap_units.py` splits TauCetiRoadmap READMEs into one unit per `### N.M`
+  subsection, with the layer's coverage state from `STATUS.md`; `embed.py` embeds them
+  (the text of a roadmap unit is used as is, truncated to 8000 characters).
+- `scripts/migration_candidates.py` takes extracted library declarations (with a `lib` field),
+  the roadmap units and published upstream versions, and writes per library: the nearest
+  upstream declarations of each declaration, and the roadmap layers matching each module,
+  scored with a hub-corrected similarity (CSLS) and aggregated over the top 5 units.
+- `scripts/candidate_digest.py` renders that as a Markdown digest for review.
+
+The candidates are not verified: high cosine can be a different statement, and about 70% of
+top roadmap matches were right in a test on probability theory.
+
 ## License
 
 The pipeline is Apache-2.0. Each corpus keeps the license of its source repository (all
-currently Apache-2.0); the dataset records the source commit of every version.
+Apache-2.0 or MIT); the dataset records the source commit of every version.

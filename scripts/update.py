@@ -128,6 +128,23 @@ def seed_cache(db_path, corpus, version, parts, needed):
     print(f'{corpus}: reused {reused} vectors from {version}', flush=True)
 
 
+def update_card(index):
+    """Point the dataset card's per-corpus configs at the latest version of every corpus."""
+    d = os.path.join(WORK, 'card')
+    subprocess.run(['hf', 'download', DATASET, 'README.md', '--repo-type', 'dataset',
+                    '--local-dir', d, '--format', 'quiet'], check=True, stdout=subprocess.DEVNULL)
+    path = os.path.join(d, 'README.md')
+    card = open(path).read()
+    configs = ''.join(f'- config_name: {n}\n  data_files: "data/{n}/{e["latest"]}/part-*.parquet"\n'
+                      for n, e in sorted(index['corpora'].items()))
+    new = re.sub(r'(?ms)^configs:\n.*?(?=^[a-z_]+:|^---)', 'configs:\n' + configs, card, count=1)
+    if new != card:
+        open(path, 'w').write(new)
+        subprocess.run(['hf', 'upload', DATASET, path, 'README.md', '--repo-type', 'dataset',
+                        '--commit-message', 'card: point configs at latest versions'], check=True)
+    shutil.rmtree(d)
+
+
 def main():
     dry = '--dry-run' in sys.argv
     only = sys.argv[sys.argv.index('--only') + 1:] if '--only' in sys.argv else None
@@ -205,6 +222,8 @@ def main():
         json.dump(index, open(ipath, 'w'), indent=1)
         subprocess.run(['hf', 'upload', DATASET, ipath, 'index.json', '--repo-type', 'dataset',
                         '--commit-message', f'index: {name} {version}'], check=True)
+    if not dry:
+        update_card(index)
 
 
 if __name__ == '__main__':
