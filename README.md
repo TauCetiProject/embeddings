@@ -14,6 +14,7 @@ repository holds the pipeline that builds and updates it.
 |---|---|---|
 | `mathlib` | leanprover-community/mathlib4, `Mathlib/` | stable tags `vX.Y.Z` |
 | `tauceti` | TauCetiProject/TauCeti, `TauCeti/` | stable tags |
+| `tauceti-main` | TauCetiProject/TauCeti, `TauCeti/` | snapshots of `main` (TauCeti moves fast between tags) |
 | `cslib` | leanprover/cslib, `Cslib/` | stable tags |
 | `cslib-frontier` | cslib-community/cslib-frontier, `CslibFrontier/` | `release-vX.Y.Z` branches |
 | `paperlib` | google-deepmind/formal-papers, `PaperLib/` | stable tags |

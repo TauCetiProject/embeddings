@@ -23,20 +23,25 @@ with open(outp, 'w') as f:
             if m:
                 cov = {l['id']: l for l in json.loads(m.group(1)).get('layers', [])}
         t = open(readme).read()
-        parts = re.split(r'^## (Layer [0-9]+[A-Za-z]?)\b(.*)$', t, flags=re.M)
+        # Content sections: "## Layer 3: ...", "## Layer A0: ...", "## Layer R02.1 ...",
+        # "## Milestone 2 ...", "## Part B ...". Other "## " headings (Scope, Conventions,
+        # References, ...) end a section.
+        parts = re.split(r'^## ((?:Layer|Milestone|Part|Stage)\s+[^\s:]+?):?(?=[\s:])(.*)$', t,
+                         flags=re.M)
         for i in range(1, len(parts), 3):
             lid, ltitle = parts[i], parts[i + 1].strip(': ').strip()
-            body = re.split(r'^## (?!Layer)', parts[i + 2], flags=re.M)[0]
+            body = re.split(r'^## ', parts[i + 2], flags=re.M)[0]
             subs = re.split(r'^### (.*)$', body, flags=re.M)
-            for j in range(1, len(subs), 2):
-                sub = subs[j].strip()
-                if sub in ('Examples', 'Dependencies'):
-                    continue
-                c = cov.get(lid, {})
+            units = [(subs[j].strip(), subs[j + 1]) for j in range(1, len(subs), 2)]
+            units = [(a, b) for a, b in units if a not in ('Examples', 'Dependencies')]
+            if not units:  # a section without subsections is one unit
+                units = [(ltitle, body)]
+            c = cov.get(lid, {})
+            for sub, text in units:
                 f.write(json.dumps(dict(kind='roadmap', roadmap=name, layer=lid, layer_title=ltitle,
                                         state=c.get('state', 'unassessed'),
                                         remaining=c.get('remaining', ''), sub=sub,
-                                        text=f'{name} {lid}: {sub}\n' + subs[j + 1].strip()[:7000]),
+                                        text=f'{name} {lid}: {sub}\n' + text.strip()[:7000]),
                                    ensure_ascii=False) + '\n')
                 n += 1
 print(f'{n} roadmap units', file=sys.stderr)
