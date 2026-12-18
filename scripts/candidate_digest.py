@@ -26,6 +26,13 @@ for m in [m for m in mods if m['units']][:maxm]:
           f"({u['module']}) cos {u['cos']}")
     w('')
 
+same = [(m['module'], d) for m in c['modules'] for d in m['decls'] if d.get('same_name') and d.get('name')]
+w(f"## A2. Declarations with the same full name upstream ({len(same)})\n")
+for mod, d in same[:150]:
+    u = d['same_name'][0]
+    w(f"- `{d['name']}` (l.{d['line']}, {mod}) also in {u['corpus'].split('/')[0]} {u['module']}")
+w('')
+
 w("## B. Roadmap layers ranked for the whole library\n")
 w("score is a hub-corrected similarity (CSLS); above about 0.25 usually related, the top of "
   "the list is most often right. state/remaining come from the roadmap's STATUS.md.\n")

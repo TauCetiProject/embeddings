@@ -81,6 +81,12 @@ def main():
     U, EU = load_upstream(sys.argv[6:])
     print(f'{len(L)} library units, {len(R)} roadmap units, {len(U)} upstream units', file=sys.stderr)
 
+    # Upstream declarations with the same full name (often missed by embeddings when the
+    # variable headers differ).
+    by_name = collections.defaultdict(list)
+    for j, u in enumerate(U):
+        if u[2] != 'module' and u[1]:  # anonymous instances have no name
+            by_name[u[1]].append(j)
     # Nearest upstream declarations.
     UI, US = topk(EL, EU, max(NN, K))
     # Roadmap similarity with CSLS hub correction.
@@ -128,7 +134,9 @@ def main():
                             statement=(L[i].get('statement') or '')[:300],
                             upstream=[dict(corpus=U[u][0], name=U[u][1], module=U[u][3],
                                            statement=U[u][4], cos=round(float(s), 3))
-                                      for u, s in zip(UI[i, :NN], US[i, :NN])])
+                                      for u, s in zip(UI[i, :NN], US[i, :NN])],
+                            same_name=[dict(corpus=U[u][0], module=U[u][3], statement=U[u][4])
+                                       for u in (by_name.get(L[i]['name'], []) if L[i].get('name') else [])[:3]])
                        for i in sorted(decl, key=lambda i: -US[i, 0])],
                 roadmap=[dict(roadmap=layers[l][0], layer=layers[l][1], score=round(float(sc[l]), 3),
                               **linfo[layers[l]],
