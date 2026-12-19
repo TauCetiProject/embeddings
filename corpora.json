@@ -195,5 +195,14 @@
   "include": [
    "DomainTheory/*"
   ]
+ },
+ "matheconlib": {
+  "repo": "matheconlib/matheconlib",
+  "policy": "snapshot",
+  "min_days": 7,
+  "group": "community",
+  "include": [
+   "MathEconLib/*"
+  ]
  }
 }
