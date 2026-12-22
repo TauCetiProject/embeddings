@@ -94,6 +94,12 @@ def main():
                             stats['cost'] += d.get('usage', {}).get('cost', 0) or 0
                         break
                     except Exception as e:
+                        with lock:
+                            stats['errors'] = stats.get('errors', 0) + 1
+                            if stats['errors'] <= 5 or stats['errors'] % 100 == 0:
+                                detail = getattr(e, 'read', lambda: b'')()[:200]
+                                print(f'error {stats["errors"]} ({provider}): {e!r} {detail!r}',
+                                      flush=True)
                         time.sleep(min(60, 2 ** min(attempt, 6)) * (0.5 + random.random()))
                 else:
                     with lock:

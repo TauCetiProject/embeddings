@@ -24,7 +24,13 @@ repository holds the pipeline that builds and updates it.
 | `stacks` | AxiomMath/Stacks, `StacksCore/`, `StacksFrontier/` | snapshots of `main` |
 | community libraries (`group: community` in `corpora.json`) | small external Lean libraries on recent toolchains, indexed for migration reports: brownian-motion, combinatorial-games, coxeter, domain-theory, gibbs-measure, kolmogorov-extension4, matheconlib, matrix-cookbook, matroid, ray, real-closed-field, spectral-theorem, testing-lower-bounds, value-distribution | snapshots of `main` |
 
-Snapshot corpora are re-taken when the default branch has moved, at most weekly.
+| ecosystem libraries | every library, foundation and organisation on the [Tau Ceti library ecosystem](https://taucetiproject.org/ecosystem.html) page not listed above (PhysLib, FLT, PrimeNumberTheoremAnd, Foundation, formal-conjectures, ...), read from [`ecosystem/libraries.json`](https://github.com/TauCetiProject/TauCetiWebsite/blob/main/ecosystem/libraries.json) at every run; a library whose code is split over several repositories (`parts`, e.g. hex) or an organisation (e.g. FormalFrontier) is one corpus | snapshots of `main` |
+
+Snapshot corpora are re-taken when the default branch has moved, at most weekly. A library added
+to the ecosystem page is indexed by the next run. For ecosystem libraries, the indexed directories
+are the library targets of the repository's lakefiles (`scripts/lean_libs.py`); test, example,
+script, documentation and benchmark targets are left out. Only openly licensed, non-archived
+repositories are indexed.
 
 ## What is embedded
 

@@ -1,5 +1,11 @@
 {
  "_comment": "Corpora indexed in the TauCetiProject/embeddings dataset. policy: tag = newest vX.Y.Z tag; branch = newest branch matching the pattern; snapshot = default-branch HEAD, re-snapshotted when it moves (at most every min_days); org-snapshot = snapshot of every repository in an org whose name matches the prefix. group: community = small external libraries indexed for migration reports.",
+ "_ecosystem": {
+  "repo": "TauCetiProject/TauCetiWebsite",
+  "path": "ecosystem/libraries.json",
+  "min_days": 7,
+  "_comment": "Every library, foundation and org on https://taucetiproject.org/ecosystem.html not listed below is indexed too, read from this file at each run; library directories come from the lakefiles (scripts/lean_libs.py)."
+ },
  "mathlib": {
   "repo": "leanprover-community/mathlib4",
   "policy": "tag",
