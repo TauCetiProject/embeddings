@@ -2,10 +2,11 @@ name: update
 
 # Publish new versions of the indexed corpora (see corpora.json) to the Hugging Face dataset
 # TauCetiProject/embeddings. Tagged corpora are published when a new stable tag appears;
-# snapshot corpora are re-taken when their default branch has moved, at most weekly.
+# snapshot corpora are re-taken when their default branch has moved, at most weekly. The run is
+# daily so that libraries newly added to the ecosystem page are indexed within a day.
 on:
   schedule:
-    - cron: "17 3 * * 1"
+    - cron: "17 3 * * *"
   workflow_dispatch:
     inputs:
       only:

@@ -27,7 +27,7 @@ repository holds the pipeline that builds and updates it.
 | ecosystem libraries | every library, foundation and organisation on the [Tau Ceti library ecosystem](https://taucetiproject.org/ecosystem.html) page not listed above (PhysLib, FLT, PrimeNumberTheoremAnd, Foundation, formal-conjectures, ...), read from [`ecosystem/libraries.json`](https://github.com/TauCetiProject/TauCetiWebsite/blob/main/ecosystem/libraries.json) at every run; a library whose code is split over several repositories (`parts`, e.g. hex) or an organisation (e.g. FormalFrontier) is one corpus | snapshots of `main` |
 
 Snapshot corpora are re-taken when the default branch has moved, at most weekly. A library added
-to the ecosystem page is indexed by the next run. For ecosystem libraries, the indexed directories
+to the ecosystem page is indexed by the next daily run. For ecosystem libraries, the indexed directories
 are the library targets of the repository's lakefiles (`scripts/lean_libs.py`); test, example,
 script, documentation and benchmark targets are left out. Only openly licensed, non-archived
 repositories are indexed.
@@ -76,7 +76,7 @@ Vectors are cached by `sha256(model | dimensions | template | text)`, and the ca
 from the previous published version, so an update only pays for declarations whose text
 changed.
 
-The workflow `.github/workflows/update.yml` runs the updater weekly (Mondays 03:17 UTC) and on
+The workflow `.github/workflows/update.yml` runs the updater daily (03:17 UTC) and on
 demand, on the TauCeti infra fleet (`TauCetiInfra` runner group). It needs the repository
 secrets `OPENROUTER_API_KEY` and `HF_TOKEN` (write access to the dataset).
 
